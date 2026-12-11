@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Linking, Pressable, Text, View } from 'react-native';
 import { DateField } from '../../components/DateField';
 import { Banner, Body, Button, Chip, Field, H1, Row, Screen, showError } from '../../components/ui';
 import { ApiError, api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
-import { API_URL } from '../../lib/config';
+import { API_URL, SITE_URL } from '../../lib/config';
 import { GENDERS, type PublicConfig, type StateItem } from '../../lib/types';
 import { colors, font, space } from '../../theme/theme';
 
@@ -105,7 +105,7 @@ export default function Register() {
         <View style={{ width: 24, height: 24, borderRadius: 6, borderWidth: 2, borderColor: colors.primary, backgroundColor: terms ? colors.primary : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
           {terms ? <Text style={{ color: colors.white, fontWeight: '800' }}>✓</Text> : null}
         </View>
-        <Body style={{ flex: 1 }}>I confirm I am {minAge} or older and accept the Terms of Use and Privacy Policy.</Body>
+        <Body style={{ flex: 1 }}>I confirm I am {minAge} or older and accept the <Text style={{ textDecorationLine: 'underline' }} onPress={() => Linking.openURL(`${SITE_URL}/terms`)}>Terms of Use</Text> and <Text style={{ textDecorationLine: 'underline' }} onPress={() => Linking.openURL(`${SITE_URL}/privacy`)}>Privacy Policy</Text>.</Body>
       </Pressable>
       {err.accepted_terms?.[0] ? <Text style={{ color: colors.danger, fontSize: 13 }}>{err.accepted_terms[0]}</Text> : null}
 

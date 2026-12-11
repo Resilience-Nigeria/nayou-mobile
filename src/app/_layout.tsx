@@ -63,6 +63,7 @@ function Gate() {
           <Stack.Screen name="plans" options={{ title: 'Plans' }} />
           <Stack.Screen name="onboarding-photo" options={{ title: 'Your photo', headerBackVisible: false, headerLeft: () => null, gestureEnabled: false }} />
           <Stack.Screen name="invite" options={{ title: 'Invite friends' }} />
+          <Stack.Screen name="delete-account" options={{ title: 'Delete account' }} />
           <Stack.Screen name="viewers" options={{ title: 'Profile views' }} />
           <Stack.Screen name="wallet" options={{ title: 'Coins' }} />
           <Stack.Screen name="post/[id]" options={{ title: 'Comments' }} />

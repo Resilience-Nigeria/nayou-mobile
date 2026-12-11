@@ -4,6 +4,8 @@ import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
+import { Linking } from 'react-native';
+import { SITE_URL } from '../../lib/config';
 import { Avatar, Button, Card, ErrorView, ListRow, Loading, Row, Screen, VerifiedBadge, showError } from '../../components/ui';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
@@ -69,6 +71,9 @@ export default function Me() {
       <ListRow title="Location" onPress={go('/location')} />
       <ListRow title="Premium plans" onPress={go('/plans')} />
       <ListRow title="Notifications" onPress={go('/notification-settings')} />
+      <ListRow title="Privacy policy" onPress={() => Linking.openURL(`${SITE_URL}/privacy`)} />
+      <ListRow title="Terms of use" onPress={() => Linking.openURL(`${SITE_URL}/terms`)} />
+      <ListRow title="Delete account" subtitle="Permanently erase your account and data" onPress={go('/delete-account')} />
       <ListRow title="Appeals" subtitle="Ask for a second look at a decision" onPress={go('/appeals')} />
       <Button title="Sign out" variant="danger" onPress={() => Alert.alert('Sign out?', undefined, [{ text: 'Cancel', style: 'cancel' }, { text: 'Sign out', style: 'destructive', onPress: () => signOut() }])} />
     </Screen>

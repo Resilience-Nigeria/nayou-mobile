@@ -46,7 +46,7 @@ export type WalletTx = { id: string; type: string; coins: number; balance: numbe
 export type WalletSummary = { spent: number; received: number; spent_by_type: Record<string, number> };
 
 export type Package = { code: string; label: string | null; coins: number; price_minor: number; currency: string; price_display: string | null };
-export type PayMethod = { method: 'paystack' | 'manual_transfer'; instructions?: { bank_name: string; account_name: string; account_number: string; instructions?: string } };
+export type PayMethod = { method: 'paystack' | 'opay' | 'manual_transfer'; instructions?: { bank_name: string; account_name: string; account_number: string; instructions?: string } };
 export type Order = {
   id: string; method: string; status: 'pending' | 'succeeded' | 'failed' | 'expired' | 'mismatch' | 'rejected'; reference: string;
   amount_minor: number; currency: string; coins: number; product: 'coins' | 'subscription'; plan_name: string | null;

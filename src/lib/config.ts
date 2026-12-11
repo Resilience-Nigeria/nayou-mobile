@@ -9,3 +9,6 @@ export const API_URL: string = (() => {
   const u = raw.trim().replace(/\/+$/, '');
   return /\/v\d+$/.test(u) ? u : `${u}/v1`;
 })();
+
+// Public website pages (privacy policy, terms, account deletion) are served by the API host.
+export const SITE_URL: string = API_URL.replace(/\/api\/v\d+$/, '');

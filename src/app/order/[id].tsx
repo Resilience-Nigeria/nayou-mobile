@@ -68,7 +68,7 @@ export default function OrderScreen() {
       <Text style={font.h2}>{money(o.amount_minor)}</Text>
 
       {o.status === 'succeeded' ? <Banner><Text style={font.body}>Payment confirmed. {o.product === 'subscription' ? 'Your plan is active.' : 'Your coins have been added.'}</Text></Banner> : null}
-      {o.status === 'pending' && o.method === 'paystack' ? (
+      {o.status === 'pending' && (o.method === 'paystack' || o.method === 'opay') ? (
         <>
           <Banner tone="warn">Waiting for your payment to be confirmed. This usually takes a few seconds.</Banner>
           {o.checkout_url ? <Button title="Open payment page again" variant="secondary" onPress={() => WebBrowser.openBrowserAsync(o.checkout_url!)} /> : null}

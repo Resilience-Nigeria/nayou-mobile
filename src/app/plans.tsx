@@ -28,7 +28,7 @@ export default function Plans() {
     setBusy(p.code);
     try {
       const o = await api.post<Order>('/subscriptions', { plan: p.code, method }, { headers: { 'Idempotency-Key': key() } });
-      if (method === 'paystack' && o.checkout_url) await WebBrowser.openBrowserAsync(o.checkout_url);
+      if ((method === 'paystack' || method === 'opay') && o.checkout_url) await WebBrowser.openBrowserAsync(o.checkout_url);
       router.push({ pathname: '/order/[id]', params: { id: o.id } });
     } catch (e) { showError(e, 'Could not start payment'); } finally { setBusy(null); }
   }
@@ -36,7 +36,7 @@ export default function Plans() {
     const m = plans.data?.methods ?? [];
     if (m.length === 1) return buy(p, m[0].method);
     Alert.alert(p.name, 'How would you like to pay?', [
-      ...m.map((x) => ({ text: x.method === 'paystack' ? 'Card / bank / USSD' : 'Bank transfer', onPress: () => buy(p, x.method) })),
+      ...m.map((x) => ({ text: x.method === 'paystack' ? 'Card / bank / USSD' : x.method === 'opay' ? 'OPay' : 'Bank transfer', onPress: () => buy(p, x.method) })),
       { text: 'Cancel', style: 'cancel' as const },
     ]);
   }

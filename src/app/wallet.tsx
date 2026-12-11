@@ -10,7 +10,7 @@ import type { Order, Package, PayMethod, Wallet, WalletTx } from '../lib/types';
 import { colors, font, space } from '../theme/theme';
 
 const key = () => 'omi-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-const METHOD_LABEL: Record<string, string> = { paystack: 'Card / bank / USSD (Paystack)', manual_transfer: 'Bank transfer' };
+const METHOD_LABEL: Record<string, string> = { paystack: 'Card / bank / USSD (Paystack)', opay: 'OPay', manual_transfer: 'Bank transfer' };
 
 const TX_LABELS: Record<string, string> = {
   gift_sent: 'Gift sent', gift_received: 'Gift received', message_debit: 'Message', call_debit: 'Call', signup_bonus: 'Welcome bonus', admin_credit: 'Credited by Nayou', call_refund: 'Call refund',
@@ -25,7 +25,7 @@ export default function Coins() {
     setBusy(p.code);
     try {
       const order = await api.post<Order>('/purchases', { package: p.code, method }, { headers: { 'Idempotency-Key': key() } });
-      if (method === 'paystack' && order.checkout_url) await WebBrowser.openBrowserAsync(order.checkout_url);
+      if ((method === 'paystack' || method === 'opay') && order.checkout_url) await WebBrowser.openBrowserAsync(order.checkout_url);
       router.push({ pathname: '/order/[id]', params: { id: order.id } });
     } catch (e) { showError(e, 'Could not start payment'); } finally { setBusy(null); }
   }
